@@ -24,6 +24,7 @@ public class MainActivity extends AppCompatActivity {
 
     private RadioButton[] radioButtons;
     private Button nastepne;
+    private int aktualnePytanie = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
                 radioButtonD
         };
         utworzPytanie();
-        wypelnijWidokPytania(0);
+        wypelnijWidokPytania(aktualnePytanie);
 
         nastepne.setOnClickListener(
                 new View.OnClickListener() {
@@ -62,6 +63,10 @@ public class MainActivity extends AppCompatActivity {
                                 radioButtonB.isChecked()||
                                 radioButtonC.isChecked()||
                                 radioButtonD.isChecked()){
+                            if (aktualnePytanie<pytanieArrayList.size()-1) {
+                                aktualnePytanie++;
+                                wypelnijWidokPytania(aktualnePytanie);
+                            }
 
                         }
                     }
@@ -97,14 +102,14 @@ public class MainActivity extends AppCompatActivity {
                         " w jakim jezyku nie programuje aplikcjach mobilnych",
                         "w javie",
                         "w kotlinie",
-                        "w a=javascript",
+                        "w javascript",
                         "w sql",
                         2
                 )
         );
 
-    n
-    );
+
+
 
     }
 
