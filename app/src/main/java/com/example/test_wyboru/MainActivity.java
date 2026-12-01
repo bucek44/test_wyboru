@@ -1,6 +1,11 @@
 package com.example.test_wyboru;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,7 +13,17 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+
 public class MainActivity extends AppCompatActivity {
+
+    private ArrayList<Pytanie> pytanieArrayList;
+    private RadioGroup radioGroup;
+    private TextView tresc;
+    private RadioButton radioButtonA,radioButtonB,radioButtonC,radioButtonD;
+
+    private RadioButton[] radioButtons;
+    private Button nastepne;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +35,84 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        tresc = findViewById(R.id.text);
+        radioGroup = findViewById(R.id.radioGrup);
+        radioButtonA = findViewById(R.id.radioButtonA);
+        radioButtonB = findViewById(R.id.radioButtonB);
+        radioButtonC = findViewById(R.id.radioButtonC);
+        radioButtonD = findViewById(R.id.radioButtonD);
+        nastepne = findViewById(R.id.btnNastepne);
+
+
+          radioButtons = new RadioButton[]{
+                radioButtonA,
+                radioButtonB,
+                radioButtonC,
+                radioButtonD
+        };
+        utworzPytanie();
+        wypelnijWidokPytania(0);
+
+        nastepne.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        if (radioButtonA.isChecked()||
+                                radioButtonB.isChecked()||
+                                radioButtonC.isChecked()||
+                                radioButtonD.isChecked()){
+
+                        }
+                    }
+                }
+        );
+
+
+    }
+    private void  utworzPytanie(){
+        pytanieArrayList = new ArrayList<>();
+        pytanieArrayList.add(
+                new Pytanie("system Android powstał o oparciu:",
+                        "System Windows",
+                        "System Linux",
+                        "Mac OS",
+                        "sostał napisany od zera",
+                        1
+                )
+        );
+
+        pytanieArrayList.add(
+                new Pytanie(
+                        "Kolejne wersje systemu Android mają czesto:",
+                        "warzywo",
+                        "owoc",
+                        "ciastko",
+                        "torta",
+                        1
+                )
+        );
+        pytanieArrayList.add(
+                new Pytanie(
+                        " w jakim jezyku nie programuje aplikcjach mobilnych",
+                        "w javie",
+                        "w kotlinie",
+                        "w a=javascript",
+                        "w sql",
+                        2
+                )
+        );
+
+    n
+    );
+
+    }
+
+    private void wypelnijWidokPytania(int ktorePytanie){
+        Pytanie aktualnePytanie = pytanieArrayList.get(ktorePytanie);
+        tresc.setText(aktualnePytanie.getTrescPytania());
+        for (int i = 0; i <radioButtons.length; i ++){
+            radioButtons[i].setText(aktualnePytanie.getOdpowiedzi()[i]);
+        }
     }
 }

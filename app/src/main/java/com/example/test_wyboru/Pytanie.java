@@ -18,4 +18,20 @@ public class Pytanie {
                 odpD
         };
     }
+
+    public String[] getOdpowiedzi() {
+        return odpowiedzi;
+    }
+
+    public String getTrescPytania() {
+        return trescPytania;
+    }
+
+    public int getPoprawnaOdpowiedz() {
+        return poprawnaOdpowiedz;
+    }
+
+    public boolean isCzyPoprawnieOdpowiedziano() {
+        return czyPoprawnieOdpowiedziano;
+    }
 }
